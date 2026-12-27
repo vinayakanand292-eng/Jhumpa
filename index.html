@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080714">
+
+<title>Project Jhumpa | Secret Dimension</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+    --bg: #080714;
+    --purple: #a78bfa;
+    --white: #f7f3ff;
+    --muted: #aaa3c2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 50% 30%, #35205c55, transparent 55%),
+      radial-gradient(ellipse at 90% 90%, #39215c33, transparent 45%);
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+.page {
+    position: fixed;
+    inset: 0;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(.98);
+    transition: .8s ease;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.content {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--purple);
+    letter-spacing: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 9vw, 85px);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 55px);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 520px;
+    margin: 20px auto;
+}
+
+.gradient {
+    background: linear-gradient(100deg,#fff,#c4a5ff,#8c7bff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.main-btn {
+    padding: 15px 30px;
+    margin-top: 25px;
+    color: white;
+    background: linear-gradient(110deg,#7651c9,#a78bfa);
+    border-radius: 50px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 0 35px #9870ff44;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 50px #9870ff88;
+}
+
+.small-note {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #77718e;
+    margin-top: 30px;
+}
+
+/* INTRO */
+
+.portal {
+    width: 175px;
+    height: 175px;
+    margin: 40px auto;
+    border-radius: 50%;
+    border: 2px solid #b9a0ff;
+    box-shadow:
+      0 0 25px #9b76ff,
+      inset 0 0 35px #9b76ff,
+      0 0 90px #7850c9;
+    animation: rotate 12s linear infinite;
+    position: relative;
+}
+
+.portal::before,
+.portal::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #d6c5ff88;
+    border-radius: 50%;
+    animation: rotate 8s linear infinite reverse;
+}
+
+.portal::after {
+    inset: 30px;
+    border-color: #fff7;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* GALAXY */
+
+.planet {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 35px auto;
+    background:
+      radial-gradient(circle at 30% 25%, #e0d0ff, #8761c9 30%, #37204f 65%, #110c25);
+    box-shadow: 0 0 60px #9871ff66;
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+}
+
+.planet::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 55px;
+    border: 3px solid #d7c3ff88;
+    border-radius: 50%;
+    top: 45px;
+    left: -30px;
+    transform: rotate(-20deg);
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+    margin-top: 40px;
+}
+
+.card {
+    min-height: 150px;
+    padding: 22px 12px;
+    border: 1px solid #ffffff18;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#ffffff12,#ffffff04);
+    backdrop-filter: blur(15px);
+    cursor: pointer;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #b69aff;
+    box-shadow: 0 10px 35px #9066ff22;
+}
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: 10px;
+    margin: 10px auto;
+}
+
+/* POPUP */
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: #05040eea;
+    z-index: 10;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup.show {
+    display: flex;
+}
+
+.popup-box {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 25px;
+    background: #171329;
+    border: 1px solid #ffffff22;
+    border-radius: 24px;
+    animation: pop .4s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close {
+    color: #bda8ff;
+    background: none;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+/* GAME */
+
+#gameArea {
+    height: 290px;
+    width: 100%;
+    max-width: 420px;
+    margin: 25px auto;
+    border: 1px solid #ffffff22;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff06;
+}
+
+.gameStar {
+    position: absolute;
+    font-size: 28px;
+    cursor: pointer;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    from { top: -40px; }
+    to { top: 310px; }
+}
+
+.counter {
+    color: #c8b4ff;
+    font-size: 14px;
+    margin: 15px;
+}
+
+/* LETTER */
+
+.letter {
+    max-width: 520px;
+    margin: 25px auto;
+    padding: 35px 25px;
+    text-align: left;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#ffffff10,#ffffff03);
+    box-shadow: 0 20px 70px #0005;
+}
+
+.letter p {
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.signature {
+    color: #c3a8ff;
+    font-family: 'Playfair Display',serif;
+    font-size: 22px;
+    text-align: right;
+}
+
+/* MUSIC */
+
+#musicBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+    border: 1px solid #ffffff25;
+    border-radius: 50px;
+    padding: 11px 16px;
+    color: white;
+    background: #ffffff10;
+    backdrop-filter: blur(10px);
+    font-size: 12px;
+}
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: #b79aff;
+    width: 0;
+    z-index: 30;
+    transition: width .6s;
+}
+
+/* END */
+
+.final-name {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(40px,10vw,80px);
+    background: linear-gradient(90deg,#fff,#c6a6ff,#fff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    to { filter: drop-shadow(0 0 20px #a78bfa); }
+}
+
+@media(max-width:550px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 110px;
+    }
+
+    .page {
+        padding: 20px;
+    }
+
+    .planet {
+        width: 120px;
+        height: 120px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="progress"></div>
+
+<button id="musicBtn" onclick="toggleMusic()">♫ Music OFF</button>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCENE 1 -->
+
+<section class="page active" id="s1">
+<div class="content">
+
+    <div class="eyebrow">A DIGITAL EXPERIENCE · 001</div>
+
+    <h1>Some things<br>are better <span class="gradient">unexpected.</span></h1>
+
+    <div class="portal"></div>
+
+    <p>
+        Somewhere between ordinary days and unexpected conversations,
+        there is a little universe waiting to be discovered.
+    </p>
+
+    <button class="main-btn" onclick="go(2)">
+        BEGIN EXPERIENCE ↗
+    </button>
+
+    <div class="small-note">TAKE YOUR TIME · ENJOY THE JOURNEY</div>
+
+</div>
+</section>
+
+
+<!-- SCENE 2 -->
+
+<section class="page" id="s2">
+<div class="content">
+
+    <div class="eyebrow">CHAPTER 01 · THE UNIVERSE</div>
+
+    <h2>Welcome to the <span class="gradient">unknown.</span></h2>
+
+    <div class="planet"></div>
+
+    <p>
+        Every little universe has something unique about it.
+        This one has a few surprises hidden inside.
+    </p>
+
+    <button class="main-btn" onclick="go(3)">
+        EXPLORE THE UNKNOWN →
+    </button>
+
+</div>
+</section>
+
+
+<!-- SCENE 3 -->
+
+<section class="page" id="s3">
+<div class="content">
+
+    <div class="eyebrow">CHAPTER 02 · THE MYSTERY</div>
+
+    <h2>Three little <span class="gradient">discoveries.</span></h2>
+
+    <p>Choose any card. Each one has something waiting inside.</p>
+
+    <div class="cards">
+
+        <div class="card" onclick="openCard(1)">
+            <div class="icon">✦</div>
+            <h3>A LITTLE DISCOVERY</h3>
+            <p>Something unexpected.</p>
+        </div>
+
+        <div class="card" onclick="openCard(2)">
+            <div class="icon">✉</div>
+            <h3>A LITTLE NOTE</h3>
+            <p>A few honest words.</p>
+        </div>
+
+        <div class="card" onclick="openCard(3)">
+            <div class="icon">✧</div>
+            <h3>SOMETHING ELSE</h3>
+            <p>A tiny surprise.</p>
+        </div>
+
+    </div>
+
+    <button class="main-btn" onclick="go(4)">
+        NEXT DIMENSION →
+    </button>
+
+</div>
+</section>
+
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+<div class="popup-box">
+
+    <div class="eyebrow">A SECRET DISCOVERY</div>
+
+    <h2 id="popupTitle">A little surprise</h2>
+
+    <p id="popupText"></p>
+
+    <button class="close" onclick="closeCard()">CLOSE ✕</button>
+
+</div>
+</div>
+
+
+<!-- SCENE 4 GAME -->
+
+<section class="page" id="s4">
+<div class="content">
+
+    <div class="eyebrow">CHAPTER 03 · THE MINI GAME</div>
+
+    <h2>Catch the <span class="gradient">stars.</span></h2>
+
+    <p>
+        A little challenge before the final surprise.
+        Catch 10 stars to unlock the next dimension.
+    </p>
+
+    <div class="counter" id="score">STARS COLLECTED: 0 / 10</div>
+
+    <div id="gameArea">
+        <div style="padding:110px 10px;color:#aaa3c2;font-size:13px" id="gameMessage">
+            Press START to begin!
+        </div>
+    </div>
+
+    <button class="main-btn" id="startGame" onclick="startGame()">
+        START GAME
+    </button>
+
+    <button class="main-btn" id="nextGame" onclick="go(5)" style="display:none">
+        UNLOCK THE SECRET →
+    </button>
+
+</div>
+</section>
+
+
+<!-- SCENE 5 -->
+
+<section class="page" id="s5">
+<div class="content">
+
+    <div class="eyebrow">CHAPTER 04 · THE SECRET ROOM</div>
+
+    <h2>You've found the <span class="gradient">secret.</span></h2>
+
+    <div class="portal" style="width:130px;height:130px"></div>
+
+    <p>
+        Not every surprise needs a special occasion.
+        Sometimes the little things are enough.
+    </p>
+
+    <button class="main-btn" onclick="go(6)">
+        OPEN THE FINAL DOOR →
+    </button>
+
+</div>
+</section>
+
+
+<!-- SCENE 6 -->
+
+<section class="page" id="s6">
+<div class="content">
+
+    <div class="eyebrow">A PERSONAL NOTE · JUST FOR YOU</div>
+
+    <h2>A little message.</h2>
+
+    <div class="letter">
+
+        <p>Hey Jhumpa,</p>
+
+        <p>
+            Honestly, you probably weren't expecting a whole website
+            just because we started talking.
+        </p>
+
+        <p>
+            It's funny how a simple message can turn into a nice
+            conversation.
+        </p>
+
+        <p>
+            No big stories, no expectations.
+            Just a little appreciation for a new conversation
+            and the person on the other side of it.
+        </p>
+
+        <p>
+            So here's a small digital surprise.
+            Hope it made you smile. :)
+        </p>
+
+        <div class="signature">— A little surprise ✦</div>
+
+    </div>
+
+    <button class="main-btn" onclick="go(7)">
+        ONE LAST THING →
+    </button>
+
+</div>
+</section>
+
+
+<!-- SCENE 7 -->
+
+<section class="page" id="s7">
+<div class="content">
+
+    <div class="eyebrow">THE FINAL REVEAL</div>
+
+    <h1 class="final-name">JHUMPA<br>PATEL.</h1>
+
+    <p>
+        Well, Jhumpa...
+        You made it to the end!
+    </p>
+
+    <p>
+        This little universe was created just to make
+        an ordinary day a little less ordinary.
+    </p>
+
+    <h2 class="gradient" style="margin-top:35px">
+        Stay awesome. ✦
+    </h2>
+
+    <div class="small-note">
+        END OF EXPERIENCE · BEGINNING OF A NEW CONVERSATION
+    </div>
+
+    <button class="main-btn" onclick="restart()">
+        EXPERIENCE AGAIN ↻
+    </button>
+
+</div>
+</section>
+
+
+<script>
+
+// STAR BACKGROUND
+
+const starBox = document.getElementById("stars");
+
+for(let i=0;i<110;i++){
+
+    const star=document.createElement("div");
+
+    star.className="star";
+
+    const size=Math.random()*3+1;
+
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+
+    star.style.animationDelay=Math.random()*4+"s";
+
+    starBox.appendChild(star);
+}
+
+
+// SCENE NAVIGATION
+
+let current=1;
+
+function go(n){
+
+    document.getElementById("s"+current).classList.remove("active");
+
+    current=n;
+
+    document.getElementById("s"+current).classList.add("active");
+
+    document.getElementById("progress").style.width=(n/7*100)+"%";
+
+    window.scrollTo(0,0);
+
+}
+
+
+// MUSIC
+
+const music=document.getElementById("music");
+
+let playing=false;
+
+function toggleMusic(){
+
+    if(!playing){
+
+        music.play().then(()=>{
+
+            playing=true;
+
+            document.getElementById("musicBtn").innerText="♫ Music ON";
+
+        }).catch(()=>{
+
+            alert("Please check that music.mp3 is in the same folder.");
+
+        });
+
+    }else{
+
+        music.pause();
+
+        playing=false;
+
+        document.getElementById("musicBtn").innerText="♫ Music OFF";
+
+    }
+
+}
+
+
+// MYSTERY CARDS
+
+const cardData={
+
+    1:{
+        title:"A LITTLE DISCOVERY",
+        text:"Sometimes the most interesting things begin with the simplest conversations. You never really know what's around the corner."
+    },
+
+    2:{
+        title:"A LITTLE NOTE",
+        text:"A small reminder: You don't need a special reason to smile. Sometimes an ordinary day can surprise you."
+    },
+
+    3:{
+        title:"SOMETHING ELSE",
+        text:"Plot twist: Someone actually spent time making a little universe for you. Hope this was an unexpected surprise!"
+    }
+
+};
+
+function openCard(n){
+
+    document.getElementById("popupTitle").innerText=cardData[n].title;
+
+    document.getElementById("popupText").innerText=cardData[n].text;
+
+    document.getElementById("popup").classList.add("show");
+
+}
+
+function closeCard(){
+
+    document.getElementById("popup").classList.remove("show");
+
+}
+
+
+// STAR GAME
+
+let score=0;
+let gameInterval;
+let gameRunning=false;
+
+function startGame(){
+
+    if(gameRunning) return;
+
+    score=0;
+
+    gameRunning=true;
+
+    document.getElementById("score").innerText="STARS COLLECTED: 0 / 10";
+
+    document.getElementById("gameMessage").style.display="none";
+
+    document.getElementById("startGame").style.display="none";
+
+    const area=document.getElementById("gameArea");
+
+    function createStar(){
+
+        if(!gameRunning) return;
+
+        const star=document.createElement("div");
+
+        star.className="gameStar";
+
+        star.innerText="✦";
+
+        star.style.left=Math.random()*85+"%";
+
+        area.appendChild(star);
+
+        star.addEventListener("click",()=>{
+
+            if(!gameRunning) return;
+
+            score++;
+
+            document.getElementById("score").innerText=
+                "STARS COLLECTED: "+score+" / 10";
+
+            star.remove();
+
+            if(score>=10){
+
+                gameRunning=false;
+
+                clearInterval(gameInterval);
+
+                area.innerHTML=
+                    '<div style="padding:110px 10px;color:#c9adff">✨ ALL STARS COLLECTED! ✨</div>';
+
+                document.getElementById("nextGame").style.display="inline-block";
+
+            }
+
+        });
+
+        setTimeout(()=>star.remove(),4000);
+
+    }
+
+    createStar();
+
+    gameInterval=setInterval(createStar,650);
+
+}
+
+function restart(){
+
+    clearInterval(gameInterval);
+
+    gameRunning=false;
+
+    score=0;
+
+    document.getElementById("gameArea").innerHTML=
+        '<div style="padding:110px 10px;color:#aaa3c2" id="gameMessage">Press START to begin!</div>';
+
+    document.getElementById("score").innerText="STARS COLLECTED: 0 / 10";
+
+    document.getElementById("startGame").style.display="inline-block";
+
+    document.getElementById("nextGame").style.display="none";
+
+    go(1);
+
+}
+
+</script>
+
+</body>
+</html>
